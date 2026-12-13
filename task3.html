@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamatha Marella | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #080d19;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --card: #111a2e;
+            --muted: #a7b2c5;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1220;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #243149;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h4 {
+            color: var(--primary);
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content h2 {
+            font-size: 24px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-right: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: var(--primary);
+            color: #08111f;
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .buttons a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 20px #38bdf855;
+        }
+
+        .profile-image {
+            width: 310px;
+            height: 370px;
+            border-radius: 25px;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            box-shadow: 0 0 35px #38bdf833;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .education-card,
+        .project-card,
+        .skill-card {
+            background: var(--card);
+            padding: 25px;
+            border: 1px solid #263650;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .education-card:hover,
+        .project-card:hover,
+        .skill-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        .education-card {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .education-card h3,
+        .project-card h3,
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .education-card p,
+        .project-card p {
+            color: var(--muted);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card p {
+            margin-bottom: 15px;
+        }
+
+        .tech {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .contact-content {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+            background: var(--card);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #263650;
+        }
+
+        .contact-content p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .contact-content a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0b1220;
+            color: var(--muted);
+            border-top: 1px solid #243149;
+        }
+
+        @media(max-width: 850px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .profile-image {
+                width: 250px;
+                height: 300px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            section {
+                padding: 65px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .buttons a {
+                margin: 5px;
+            }
+        }
+        body {
+            animation: pageLoad 1.2s ease-in-out;
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .logo {
+            animation: logoSlide 1s ease forwards;
+        }
+
+        @keyframes logoSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        nav a {
+            display: inline-block;
+            animation: navDrop 0.8s ease backwards;
+        }
+
+        nav a:nth-child(1) { animation-delay: 0.2s; }
+        nav a:nth-child(2) { animation-delay: 0.3s; }
+        nav a:nth-child(3) { animation-delay: 0.4s; }
+        nav a:nth-child(4) { animation-delay: 0.5s; }
+        nav a:nth-child(5) { animation-delay: 0.6s; }
+        nav a:nth-child(6) { animation-delay: 0.7s; }
+
+        @keyframes navDrop {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-content {
+            animation: heroSlide 1.2s ease;
+        }
+
+        @keyframes heroSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .profile-image {
+            animation: imageAppear 1.5s ease,
+                       imageFloat 3s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes imageFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes imageAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .section-title {
+            animation: titleFade 1.2s ease;
+        }
+
+        @keyframes titleFade {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .education-card,
+        .skill-card,
+        .project-card {
+            animation: cardAppear 1s ease backwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .primary-btn {
+            animation: buttonPulse 2s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 #38bdf855;
+            }
+            50% {
+                box-shadow: 0 0 15px 5px #38bdf833;
+            }
+        }
+        .contact-content {
+            animation: contactZoom 1.2s ease;
+        }
+
+        @keyframes contactZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        footer {
+            animation: footerFade 1.5s ease;
+        }
+
+        @keyframes footerFade {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.05sms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Mamatha.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h4>WELCOME TO MY PORTFOLIO</h4>
+
+            <h1>Hi, I'm <span>Mamatha Marella</span></h1>
+
+            <h2>Information Techonolgy Engineering student</h2>
+
+            <p>
+                I am a passionate Computer Science Engineering student
+                interested in software development, programming and
+                building technology-driven solutions. I enjoy learning
+                new technologies and developing practical projects.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="primary-btn">View Projects</a>
+                <a href="#contact" class="secondary-btn">Contact Me</a>
+            </div>
+        </div>
+
+        <div>
+            <img src="profile.jpeg"
+                 alt="Mamatha Marella Profile Photo"
+                 class="profile-image">
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+            <p>
+                I am Mamatha Marella, a  Information technology Engineering
+                student specializing in Information Technology at
+                Seshadri Rao Gudlavalleru Engineering College.
+
+                I am interested in software engineering, problem solving
+                and developing useful applications. I have knowledge of
+                programming languages and web technologies, and I am
+                continuously improving my technical skills through
+                practical projects and learning.
+            </p>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="education-card">
+            <h3>Bachelor of Technology</h3>
+
+            <p>
+                Computer Science Engineering (Information Technology)
+            </p>
+
+            <p>
+                Seshadri Rao Gudlavalleru Engineering College
+            </p>
+
+            <p>
+                Expected Graduation: 2027
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Technical <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">Java</div>
+
+            <div class="skill-card">Python</div>
+
+            <div class="skill-card">SQL</div>
+
+            <div class="skill-card">HTML</div>
+
+            <div class="skill-card">CSS</div>
+
+            <div class="skill-card">Git</div>
+
+            <div class="skill-card">GitHub</div>
+
+            <div class="skill-card">VS Code</div>
+
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <h3>ExamPro – Online Examination System</h3>
+
+                <p>
+                    Developed an online examination system with
+                    Admin, Student and Faculty roles. Features include
+                    question bank management, exam scheduling,
+                    timer, automatic evaluation and result management.
+                </p>
+
+                <div class="tech">
+                    Java | Spring Boot | MySQL | JWT
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Smart Lender – Loan Eligibility Prediction</h3>
+
+                <p>
+                    Developed a machine learning application to predict
+                    loan eligibility based on income, credit history,
+                    loan amount, employment status and education.
+                </p>
+
+                <div class="tech">
+                    Python | Flask | Machine Learning | Scikit-learn
+                </div>
+            </div>
+
+    
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-content">
+
+            <p>
+                Thank you for visiting my portfolio.
+                I am interested in learning, collaborating and
+                exploring opportunities in software engineering.
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/mamathamarella"
+                   target="_blank">
+                    Visit My GitHub
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Mamatha Marella | Personal Portfolio</p>
+    </footer>
+
+</body>
+</html>
