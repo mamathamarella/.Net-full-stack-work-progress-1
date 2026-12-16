@@ -1,0 +1,38 @@
+.about-section {
+  min-height: 600px;
+  padding: 65px 8%;
+  background: #f1f5f9;
+}
+
+.about-content { max-width: 900px; margin: auto; }
+
+.tag {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-content h1 {
+  font-size: 36px;
+  color: #172554;
+  margin: 15px 0;
+}
+
+.about-content > p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 5px solid #2563eb;
+}
+
+.info-card h2 { color: #1d4ed8; margin-bottom: 10px; }
+.info-card p { color: #475569; line-height: 1.7; }

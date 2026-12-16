@@ -1,0 +1,53 @@
+<section class="students-section">
+
+  <div class="page-heading">
+    <span class="tag">OUR STUDENT COMMUNITY</span>
+    <h1>Meet Our Students</h1>
+    <p>Explore student profiles and academic information.</p>
+  </div>
+
+  <div class="filter-section">
+
+    <a routerLink="/students"
+       [class.selected]="selectedDepartment === 'ALL'">
+      All Students
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'CSE'}"
+       [class.selected]="selectedDepartment === 'CSE'">
+      CSE
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'ECE'}"
+       [class.selected]="selectedDepartment === 'ECE'">
+      ECE
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'IT'}"
+       [class.selected]="selectedDepartment === 'IT'">
+      IT
+    </a>
+
+  </div>
+
+  <h2 class="result-heading">
+    {{ selectedDepartment === 'ALL' ? 'All Students' : selectedDepartment + ' Department' }}
+  </h2>
+
+  <div class="student-grid">
+
+    <app-student-card
+      *ngFor="let student of filteredStudents"
+      [student]="student">
+    </app-student-card>
+
+  </div>
+
+  <p class="empty-message" *ngIf="filteredStudents.length === 0">
+    No students found in this department.
+  </p>
+
+</section>
