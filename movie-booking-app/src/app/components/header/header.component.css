@@ -1,0 +1,96 @@
+
+.cine-header {
+  background: #101827;
+  border-bottom: 1px solid #29364b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5b544;
+  font-size: 22px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  background: #f5b544;
+  color: #101827;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8592a8;
+  margin-top: 3px;
+}
+
+.navigation {
+  display: flex;
+  gap: 28px;
+}
+
+.navigation a {
+  color: #b5c0d1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.navigation a:hover {
+  color: #f5b544;
+}
+
+.header-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  color: #f5b544;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+@media (max-width: 650px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+
+  .navigation {
+    gap: 15px;
+  }
+
+  .header-label {
+    display: none;
+  }
+}

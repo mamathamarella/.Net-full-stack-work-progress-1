@@ -1,0 +1,57 @@
+<section class="movies-section" id="movies">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">NOW PLAYING & UPCOMING</span>
+      <h2>Explore Movies</h2>
+      <p>Find your next favorite movie.</p>
+    </div>
+
+    <span class="movie-count">{{ filteredMovies.length }} Movies</span>
+  </div>
+
+  <div class="filter-bar">
+
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search movies..."
+      class="search-box">
+
+    <select [(ngModel)]="selectedLanguage" class="filter-select">
+      <option value="All">All Languages</option>
+      <option value="Telugu">Telugu</option>
+      <option value="English">English</option>
+      <option value="Hindi">Hindi</option>
+      <option value="Tamil">Tamil</option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus" class="filter-select">
+      <option value="All">All Movies</option>
+      <option value="Now Showing">Now Showing</option>
+      <option value="Coming Soon">Coming Soon</option>
+      <option value="Housefull">Housefull</option>
+    </select>
+
+  </div>
+
+  <div class="booking-message" *ngIf="bookingMessage">
+    {{ bookingMessage }}
+  </div>
+
+  <div class="movie-grid">
+
+    <app-movie-card
+      *ngFor="let movie of filteredMovies"
+      [movie]="movie"
+      (book)="bookTicket($event)">
+    </app-movie-card>
+
+  </div>
+
+  <div class="no-movies" *ngIf="filteredMovies.length === 0">
+    <h3>No movies found</h3>
+    <p>Try another movie name or filter.</p>
+  </div>
+
+</section>

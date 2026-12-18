@@ -1,0 +1,23 @@
+.footer {
+  background: #101629;
+  border-top: 1px solid #272e43;
+  padding: 35px 7%;
+  color: #aab1c3;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer h2 {
+  color: #ffb84d;
+  font-size: 22px;
+}
+
+.footer p {
+  font-size: 13px;
+}

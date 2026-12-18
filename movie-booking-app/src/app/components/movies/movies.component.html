@@ -1,0 +1,77 @@
+
+<div class="cinema-page">
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">YOUR CINEMA DESTINATION</span>
+      <h1>Discover Movies.<br><span>Experience Magic.</span></h1>
+      <p>Book tickets for the latest blockbusters and your favourite films.</p>
+      <a href="#all-movies" class="hero-button">Explore Movies <span>→</span></a>
+    </div>
+    <div class="hero-decoration">
+      <div class="hero-circle">C</div>
+    </div>
+  </section>
+
+  <section class="filter-panel">
+    <div class="search-field">
+      <span class="search-icon">⌕</span>
+      <input type="text" [(ngModel)]="searchText"
+        placeholder="Search movies by title...">
+    </div>
+
+    <select [(ngModel)]="selectedLanguage">
+      <option *ngFor="let language of languages" [value]="language">
+        {{ language === 'All' ? 'All Languages' : language }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus">
+      <option *ngFor="let status of statuses" [value]="status">
+        {{ status === 'All' ? 'All Categories' : status }}
+      </option>
+    </select>
+
+    <button class="reset-button" (click)="clearFilters()">Reset</button>
+  </section>
+
+  <div class="booking-message" *ngIf="bookingMessage">
+    <span>✓</span> {{ bookingMessage }}
+  </div>
+
+  <section class="movie-section" id="all-movies">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">NOW SHOWING & MORE</span>
+        <h2>Explore Movies</h2>
+        <p>Find the perfect movie for your next outing.</p>
+      </div>
+      <div class="movie-count">
+        <strong>{{ filteredMovies.length }}</strong>
+        <span>Movies</span>
+      </div>
+    </div>
+
+    <div class="movies-grid">
+      <app-movie-card
+        *ngFor="let movie of filteredMovies"
+        [movie]="movie"
+        (book)="bookTicket($event)">
+      </app-movie-card>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredMovies.length === 0">
+      <div class="empty-icon">⌕</div>
+      <h3>No movies found</h3>
+      <p>Try another movie title or change your filters.</p>
+      <button (click)="clearFilters()">View All Movies</button>
+    </div>
+  </section>
+
+  <footer class="cinema-footer">
+    <div class="footer-brand">CINE<span>BOOK</span></div>
+    <p>Your next favourite movie is just one click away.</p>
+    <span>© 2026 CineBook. All rights reserved.</span>
+  </footer>
+
+</div>
