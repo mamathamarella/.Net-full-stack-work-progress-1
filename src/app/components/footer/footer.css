@@ -1,0 +1,32 @@
+
+.series-footer {
+  background: #101225;
+  border-top: 1px solid #292b45;
+  padding: 30px 0;
+  margin-top: 50px;
+}
+
+.series-footer h5 {
+  color: #a78bfa;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.series-footer p {
+  color: #9299b2;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.series-footer a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+
+.series-footer a:hover {
+  color: white;
+}
+
+.copyright {
+  font-size: 12px;
+}

@@ -1,0 +1,26 @@
+
+.series-navbar {
+  background: #101225;
+  border-bottom: 1px solid #292b45;
+  padding: 16px 0;
+}
+
+.navbar-brand {
+  letter-spacing: 2px;
+  font-size: 21px;
+}
+
+.brand-icon {
+  color: #a78bfa;
+  font-size: 25px;
+}
+
+.nav-link {
+  color: #cbd5e1 !important;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #a78bfa !important;
+}

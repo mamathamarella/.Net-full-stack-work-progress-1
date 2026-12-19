@@ -1,0 +1,89 @@
+
+.show-card {
+  background: #191b31;
+  border: 1px solid #292b45;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  transition: 0.3s;
+}
+
+.show-card:hover {
+  transform: translateY(-8px);
+  border-color: #8b5cf6;
+  box-shadow: 0 15px 30px #00000044;
+}
+
+.poster-wrapper {
+  position: relative;
+  background: #101225;
+  height: 290px;
+  overflow: hidden;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.show-card:hover .poster-wrapper img {
+  transform: scale(1.06);
+}
+
+.rating-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fbbf24;
+  color: #101225;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card-content h5 {
+  color: white;
+  font-weight: 700;
+  min-height: 45px;
+}
+
+.genre-text {
+  display: block;
+  color: #a78bfa;
+  font-size: 12px;
+  min-height: 30px;
+}
+
+.show-info {
+  margin: 18px 0;
+}
+
+.show-info p {
+  color: #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.show-info p span {
+  color: #9299b2;
+}
+
+.details-btn {
+  background: #8b5cf6;
+  color: white;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.details-btn:hover {
+  background: #7c3aed;
+  color: white;
+}

@@ -1,1 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #101225;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+select,
+input {
+  transition: 0.25s ease;
+}
+
+.btn {
+  font-weight: 600;
+}
+
+.alert {
+  border-radius: 10px;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+::selection {
+  background: #8b5cf6;
+  color: white;
+}
+
+@media (max-width: 576px) {
+  .hero-stats {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .page-heading h1 {
+    font-size: 32px;
+  }
+}

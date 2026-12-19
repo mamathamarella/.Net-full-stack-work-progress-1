@@ -1,0 +1,89 @@
+
+.details-panel {
+  background: #191b31;
+  border: 1px solid #292b45;
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.details-poster {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 15px 35px #00000055;
+}
+
+.details-title {
+  color: white;
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.details-rating {
+  color: #fbbf24;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.details-rating span {
+  color: #a78bfa;
+  font-size: 13px;
+  margin-left: 10px;
+}
+
+.details-description {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.details-description ::ng-deep p {
+  margin-bottom: 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.details-grid p {
+  color: white;
+  background: #101225;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.details-grid span {
+  display: block;
+  color: #a78bfa;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.website-btn {
+  border: 1px solid #8b5cf6;
+  color: #a78bfa;
+}
+
+.website-btn:hover {
+  background: #8b5cf6;
+  color: white;
+}
+
+@media (max-width: 767px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-poster {
+    max-width: 100%;
+  }
+
+  .details-panel {
+    padding: 20px;
+  }
+}

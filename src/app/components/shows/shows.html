@@ -1,0 +1,121 @@
+
+<div class="shows-page container-fluid py-5">
+
+  <div class="page-heading text-center mb-5">
+    <span class="section-label">THE ULTIMATE TV DATABASE</span>
+    <h1>Explore <span>TV Shows</span></h1>
+    <p>Discover amazing series, explore genres and find your next favorite show.</p>
+  </div>
+
+  <div class="filter-panel container mb-5">
+
+    <div class="row g-3">
+
+      <div class="col-lg-4 col-md-6">
+        <label class="form-label">Search Shows</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by show name..."
+          [(ngModel)]="searchText"
+          (input)="applyFilters()">
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <label class="form-label">Language</label>
+        <select class="form-select"
+          [(ngModel)]="selectedLanguage"
+          (change)="applyFilters()">
+          <option value="">All Languages</option>
+          <option *ngFor="let language of languages" [value]="language">
+            {{ language }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <label class="form-label">Genre</label>
+        <select class="form-select"
+          [(ngModel)]="selectedGenre"
+          (change)="applyFilters()">
+          <option value="">All Genres</option>
+          <option *ngFor="let genre of genres" [value]="genre">
+            {{ genre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <label class="form-label">Status</label>
+        <select class="form-select"
+          [(ngModel)]="selectedStatus"
+          (change)="applyFilters()">
+          <option value="">All Status</option>
+          <option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <label class="form-label">Minimum Rating</label>
+        <select class="form-select"
+          [(ngModel)]="minRating"
+          (change)="applyFilters()">
+          <option [ngValue]="0">Any Rating</option>
+          <option [ngValue]="5">5+</option>
+          <option [ngValue]="6">6+</option>
+          <option [ngValue]="7">7+</option>
+          <option [ngValue]="8">8+</option>
+          <option [ngValue]="9">9+</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="text-end mt-3">
+      <button class="btn reset-btn" (click)="resetFilters()">
+        Reset Filters
+      </button>
+    </div>
+
+  </div>
+
+  <div *ngIf="loading" class="loading-section text-center py-5">
+    <div class="spinner-border text-info"></div>
+    <h5 class="mt-3">Loading TV Shows...</h5>
+    <p>Fetching amazing series for you</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger text-center container">
+    {{ errorMessage }}
+    <button class="btn btn-dark ms-3" (click)="loadShows()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage">
+
+    <div class="results-heading mb-4">
+      <h4>Discover Series</h4>
+      <span>{{ filteredShows.length }} shows found</span>
+    </div>
+
+    <div *ngIf="filteredShows.length === 0" class="no-results text-center py-5">
+      <h3>No Shows Found</h3>
+      <p>Try changing your search or filter options.</p>
+      <button class="btn btn-info" (click)="resetFilters()">Clear Filters</button>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-xl-3 col-lg-4 col-md-6"
+        *ngFor="let show of filteredShows">
+
+        <app-show-card [show]="show"></app-show-card>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
