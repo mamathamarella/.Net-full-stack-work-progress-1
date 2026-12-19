@@ -1,0 +1,26 @@
+<section class="details-section">
+  <div class="details-card" *ngIf="student; else notFound">
+    <img [src]="student.image" [alt]="student.name">
+
+    <span class="department">{{ student.department }}</span>
+    <h1>{{ student.name }}</h1>
+
+    <div class="details-list">
+      <p><strong>Student ID</strong><span>{{ student.id }}</span></p>
+      <p><strong>Roll Number</strong><span>{{ student.rollNumber }}</span></p>
+      <p><strong>Department</strong><span>{{ student.department }}</span></p>
+      <p><strong>Academic Year</strong><span>{{ student.year }}</span></p>
+      <p><strong>Email</strong><span>{{ student.email }}</span></p>
+      <p><strong>Phone</strong><span>{{ student.phone }}</span></p>
+    </div>
+
+    <a routerLink="/students" class="back-btn">← Back to Students</a>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <h2>Student Not Found!</h2>
+      <a routerLink="/students" class="back-btn">Back to Students</a>
+    </div>
+  </ng-template>
+</section>

@@ -1,0 +1,54 @@
+.header {
+  min-height: 75px;
+  padding: 15px 7%;
+  background: #172554;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo h2 {
+  color: white;
+  font-size: 24px;
+}
+
+.logo h2 span {
+  color: #60a5fa;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #dbeafe;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+  color: #facc15;
+}

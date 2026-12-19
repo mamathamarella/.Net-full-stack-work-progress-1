@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 2 - CSS Selectors</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f4f9;
+            margin: 25px;
+            color: #333;
+        }
+
+        /* Element Selector */
+        p {
+            line-height: 1.6;
+        }
+
+        /* ID Selector */
+        #main-title {
+            color: white;
+            background-color: #243b64;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Class Selector */
+        .course-box {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        /* Grouping Selector */
+        h1, p {
+            margin-bottom: 15px;
+        }
+
+        /* Descendant Selector */
+        div p {
+            color: #555;
+        }
+
+        /* Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* Adjacent Sibling Selector */
+        h2 + p {
+            color: #007b83;
+        }
+
+        /* General Sibling Selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+
+        /* Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #315c91;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        /* Pseudo-class :hover */
+        button:hover {
+            background-color: #14294b;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Pseudo-class :focus */
+        input:focus {
+            outline: 2px solid #315c91;
+            background-color: #eef5ff;
+        }
+
+        /* First Child */
+        li:first-child {
+            color: green;
+        }
+
+        /* Last Child */
+        li:last-child {
+            color: red;
+        }
+
+        /* Nth Child */
+        li:nth-child(2) {
+            background-color: #e8eef8;
+        }
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 30px;
+            color: #315c91;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        /* Before */
+        .course-box h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* After */
+        .course-box h2::after {
+            content: " ✓";
+            color: green;
+        }
+
+        button {
+            background-color: #315c91;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        input {
+            margin: 8px 0 15px;
+        }
+
+        a {
+            color: #315c91;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            background-color: #243b64;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main-title">COURSE INFORMATION</h1>
+
+    <div class="course-box">
+
+        <h2>About Our Courses</h2>
+
+        <p class="description">
+            Welcome to our Online Learning Platform.
+            We provide professional courses to improve
+            your technical skills and knowledge.
+        </p>
+
+        <p>
+            Learn new technologies and build your career
+            with practical training.
+        </p>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>Available Courses</h2>
+
+        <ul>
+            <li>Full Stack Development</li>
+            <li>Python Programming</li>
+            <li>Java Development</li>
+            <li>Web Designing</li>
+        </ul>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>Student Details</h2>
+
+        <p>Name: Student Name</p>
+        <p>Course: Full Stack Development</p>
+        <p>Duration: 6 Months</p>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>Student Registration</h2>
+
+        <form>
+
+            <label>Student Name:</label><br>
+            <input type="text" placeholder="Enter your name">
+            <br>
+
+            <label>Email:</label><br>
+            <input type="email" placeholder="Enter your email">
+            <br>
+
+            <label>Phone Number:</label><br>
+            <input type="text" placeholder="Enter phone number">
+            <br>
+
+            <label>Select Course:</label><br>
+            <input type="text" placeholder="Enter course name">
+            <br>
+
+            <button type="submit">Register Now</button>
+            <button type="reset">Reset</button>
+
+        </form>
+
+    </div>
+
+    <div class="course-box">
+
+        <h2>Useful Links</h2>
+
+        <p>
+            Visit our
+            <a href="https://www.w3schools.com/css/">
+                CSS Learning Website
+            </a>
+            to learn more.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        <h3>Thank You!</h3>
+        <p>Learn Today, Lead Tomorrow.</p>
+    </div>
+
+</body>
+</html>

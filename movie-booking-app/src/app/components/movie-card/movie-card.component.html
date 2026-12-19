@@ -1,0 +1,98 @@
+
+<article class="movie-card" [class.flop-movie]="isFlop">
+
+  <div class="poster-wrapper">
+    <img
+      [src]="movie.poster"
+      [alt]="movie.name"
+      class="movie-poster"
+    />
+
+    <div class="poster-overlay"></div>
+
+    <span class="trending-badge" *ngIf="isTrending">
+      <span>🔥</span> TRENDING
+    </span>
+
+    <span class="flop-badge" *ngIf="isFlop">
+      LOW RATED
+    </span>
+
+    <span class="rating-badge" [class.low-rating]="isFlop">
+      ★ {{ movie.rating }} / 10
+    </span>
+  </div>
+
+  <div class="movie-content">
+
+    <div class="movie-heading">
+      <h3>{{ movie.name }}</h3>
+      <span class="language">{{ movie.language }}</span>
+    </div>
+
+    <p class="genre">{{ movie.genre }}</p>
+
+    <div class="movie-meta">
+      <span>◷ {{ movie.duration }}</span>
+      <span>Release: {{ movie.releaseDate }}</span>
+    </div>
+
+    <p class="description">{{ movie.description }}</p>
+
+    <div class="status-row">
+      <span class="status-indicator"
+        [ngClass]="{
+          'showing': movie.status === 'Now Showing',
+          'coming': movie.status === 'Coming Soon',
+          'housefull': movie.status === 'Housefull'
+        }">
+        {{ movie.status }}
+      </span>
+
+      <span class="seat-info">
+        {{ movie.availableSeats }} seats left
+      </span>
+    </div>
+
+    <div class="show-timings">
+      <span *ngFor="let time of movie.showTimings">
+        {{ time }}
+      </span>
+    </div>
+
+    <div class="card-divider"></div>
+
+    <div class="price-row">
+      <div class="price-details">
+        <span class="price-label">Ticket price</span>
+        <div>
+          <span class="old-price" *ngIf="movie.discount > 0">
+            ₹{{ movie.ticketPrice }}
+          </span>
+          <strong class="final-price">₹{{ finalPrice }}</strong>
+        </div>
+      </div>
+
+      <span class="discount-tag" *ngIf="movie.discount > 0">
+        {{ movie.discount }}% OFF
+      </span>
+    </div>
+
+    <button
+      class="book-button"
+      [disabled]="movie.status === 'Housefull' || movie.status === 'Coming Soon'"
+      (click)="bookTicket()">
+
+      {{
+        movie.status === 'Housefull'
+          ? 'HOUSEFULL'
+          : movie.status === 'Coming Soon'
+          ? 'COMING SOON'
+          : 'BOOK TICKETS'
+      }}
+
+      <span *ngIf="movie.status === 'Now Showing'">→</span>
+    </button>
+
+  </div>
+</article>

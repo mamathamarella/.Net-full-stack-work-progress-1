@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal | SRGEC</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101c3d, #263e72, #4967a5);
+    color: #fff;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(10, 20, 48, 0.55);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #67d5ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #67d5ff;
+}
+
+/* Main layout */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 40px 20px;
+    gap: 65px;
+}
+
+/* Left content */
+.intro {
+    max-width: 490px;
+}
+
+.intro h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.intro h1 span {
+    color: #67d5ff;
+}
+
+.intro p {
+    color: #d0dbef;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.features {
+    margin-top: 30px;
+}
+
+.features p {
+    margin-bottom: 13px;
+    font-size: 15px;
+}
+
+/* Form card */
+.card {
+    width: 410px;
+    padding: 35px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #c4d2e9;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: #172747;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border: 2px solid #67d5ff;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #168eea, #55c5ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40,160,255,0.35);
+}
+
+.switch {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    color: #d0dbef;
+}
+
+.switch a {
+    color: #67d5ff;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Messages */
+.message {
+    font-size: 13px;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.error { color: #ff9999; }
+.success { color: #8dffbd; }
+
+/* Pages */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* Home page */
+.home {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 70px;
+}
+
+.welcome {
+    padding: 45px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #194d89, #287eb9);
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    line-height: 1.8;
+    color: #e1efff;
+    max-width: 750px;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.home-box {
+    background: rgba(255,255,255,0.10);
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+}
+
+.home-box h3 {
+    color: #67d5ff;
+    margin-bottom: 12px;
+}
+
+.home-box p {
+    color: #d0dbef;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.logout {
+    background: #e34e65;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #bdcce3;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .container {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .intro {
+        text-align: center;
+    }
+
+    .intro h1 {
+        font-size: 35px;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    .card {
+        width: 100%;
+        padding: 25px;
+    }
+
+    nav {
+        padding: 18px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SRGEC<span> PORTAL</span></div>
+    <div class="nav-links">
+        <a onclick="showPage('register')">Register</a>
+        <a onclick="showPage('login')">Login</a>
+        <a onclick="showPage('home')">Home</a>
+    </div>
+</nav>
+
+<!-- REGISTRATION PAGE -->
+
+<section id="register" class="container page active">
+
+    <div class="intro">
+        <h1>Welcome to <span>SRGEC</span> Student Portal</h1>
+        <p>
+            A smart digital platform designed to provide students
+            with a simple and organized online experience.
+            Create your account to access your student dashboard
+            and explore the portal.
+        </p>
+
+        <div class="features">
+            <p>✦ Easy Student Registration</p>
+            <p>✦ Secure Login Interface</p>
+            <p>✦ Personalized Student Dashboard</p>
+            <p>✦ Simple and User-Friendly Design</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to get started with your portal</p>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Roll Number</label>
+                <input type="text" id="roll" placeholder="Enter your roll number" required>
+            </div>
+
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Create password" minlength="6" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <button class="btn" type="submit">Create Account →</button>
+
+            <p id="registerMessage" class="message"></p>
+
+        </form>
+
+        <p class="switch">
+            Already have an account?
+            <a onclick="showPage('login')">Login here</a>
+        </p>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="container page">
+
+    <div class="intro">
+        <h1>Welcome <span>Back!</span></h1>
+        <p>
+            Login to your student account and continue your
+            journey with the SRGEC Student Portal.
+            Enter your registered credentials to access
+            your personalized dashboard.
+        </p>
+
+        <div class="features">
+            <p>✦ Access Your Student Dashboard</p>
+            <p>✦ View Your Profile Information</p>
+            <p>✦ Explore Academic Resources</p>
+            <p>✦ Manage Your Student Account</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Student Login</h2>
+        <p class="subtitle">Enter your registered account details</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+
+            <button class="btn" type="submit">Login →</button>
+
+            <p id="loginMessage" class="message"></p>
+
+        </form>
+
+        <p class="switch">
+            New student?
+            <a onclick="showPage('register')">Create an account</a>
+        </p>
+    </div>
+</section>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page">
+    <div class="home">
+
+        <div class="welcome">
+            <h1>Welcome, <span id="studentName">Student</span>! 👋</h1>
+
+            <p>
+                Welcome to the SRGEC Student Portal.
+                Your digital student space is ready.
+                Here you can view your profile information,
+                explore academic resources, and stay connected
+                with your academic journey.
+            </p>
+
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+
+        <h2>Student Dashboard</h2>
+
+        <div class="home-grid">
+
+            <div class="home-box">
+                <h3>👤 My Profile</h3>
+                <p>
+                    View your personal information and
+                    registered student details.
+                </p>
+                <p><b>Name:</b> <span id="profileName"></span></p>
+                <p><b>Email:</b> <span id="profileEmail"></span></p>
+            </div>
+
+            <div class="home-box">
+                <h3>🎓 Academic Details</h3>
+                <p>
+                    Your academic information is available
+                    in your student account.
+                </p>
+                <p><b>Roll No:</b> <span id="profileRoll"></span></p>
+                <p><b>Department:</b> <span id="profileDept"></span></p>
+            </div>
+
+            <div class="home-box">
+                <h3>📚 Learning Resources</h3>
+                <p>
+                    Explore your learning journey through
+                    academic resources and study materials.
+                </p>
+                <p>Student learning and development.</p>
+            </div>
+
+            <div class="home-box">
+                <h3>📢 Announcements</h3>
+                <p>
+                    Stay informed about academic activities,
+                    college updates, and important events.
+                </p>
+            </div>
+
+            <div class="home-box">
+                <h3>📅 Academic Activities</h3>
+                <p>
+                    Keep track of your academic activities
+                    and student-related information.
+                </p>
+            </div>
+
+            <div class="home-box">
+                <h3>⚙ Account Settings</h3>
+                <p>
+                    Your registered account details
+                    are displayed in your dashboard.
+                </p>
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 SRGEC Student Portal | All Rights Reserved
+        </footer>
+
+    </div>
+</section>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    if (pageId === "home" && !localStorage.getItem("loggedIn")) {
+        showPage("login");
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+
+// REGISTRATION FUNCTION
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim().toLowerCase();
+    let roll = document.getElementById("roll").value.trim();
+    let department = document.getElementById("department").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("registerMessage");
+
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match!";
+        message.className = "message error";
+        return;
+    }
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    let existing = students.find(student =>
+        student.email === email || student.roll === roll
+    );
+
+    if (existing) {
+        message.textContent = "Email or Roll Number already registered!";
+        message.className = "message error";
+        return;
+    }
+
+    let student = {
+        name,
+        email,
+        roll,
+        department,
+        password
+    };
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    message.textContent = "Registration Successful! Redirecting to Login...";
+    message.className = "message success";
+
+    document.getElementById("registerForm").reset();
+
+    setTimeout(() => {
+        document.getElementById("loginEmail").value = email;
+        showPage("login");
+    }, 1500);
+
+});
+
+// LOGIN FUNCTION
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let message = document.getElementById("loginMessage");
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    let student = students.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (student) {
+
+        localStorage.setItem("loggedIn", JSON.stringify(student));
+
+        message.textContent = "Login Successful!";
+        message.className = "message success";
+
+        setTimeout(() => {
+
+            document.getElementById("studentName").textContent = student.name;
+            document.getElementById("profileName").textContent = student.name;
+            document.getElementById("profileEmail").textContent = student.email;
+            document.getElementById("profileRoll").textContent = student.roll;
+            document.getElementById("profileDept").textContent = student.department;
+
+            document.getElementById("loginForm").reset();
+
+            showPage("home");
+
+        }, 800);
+
+    } else {
+
+        message.textContent = "Invalid Email or Password! Please try again.";
+        message.className = "message error";
+
+    }
+
+});
+
+// LOGOUT FUNCTION
+
+function logout() {
+
+    localStorage.removeItem("loggedIn");
+
+    document.getElementById("loginForm").reset();
+    document.getElementById("loginMessage").textContent = "";
+
+    showPage("login");
+}
+
+</script>
+
+</body>
+</html>
+ 
+
+
+
