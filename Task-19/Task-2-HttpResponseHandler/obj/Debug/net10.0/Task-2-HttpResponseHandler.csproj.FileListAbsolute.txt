@@ -1,0 +1,14 @@
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.AssemblyInfoInputs.cache
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.AssemblyInfo.cs
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.csproj.CoreCompileInputs.cache
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\bin\Debug\net10.0\Task-2-HttpResponseHandler.exe
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\bin\Debug\net10.0\Task-2-HttpResponseHandler.deps.json
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\bin\Debug\net10.0\Task-2-HttpResponseHandler.runtimeconfig.json
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\bin\Debug\net10.0\Task-2-HttpResponseHandler.dll
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\bin\Debug\net10.0\Task-2-HttpResponseHandler.pdb
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.dll
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\refint\Task-2-HttpResponseHandler.dll
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.pdb
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\Task-2-HttpResponseHandler.genruntimeconfig.cache
+C:\.Net classes\Task-19\Task-2-HttpResponseHandler\obj\Debug\net10.0\ref\Task-2-HttpResponseHandler.dll

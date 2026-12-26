@@ -1,0 +1,14 @@
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\bin\Debug\net10.0\Task-1-CourierManagementSystem.exe
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\bin\Debug\net10.0\Task-1-CourierManagementSystem.deps.json
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\bin\Debug\net10.0\Task-1-CourierManagementSystem.runtimeconfig.json
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\bin\Debug\net10.0\Task-1-CourierManagementSystem.dll
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\bin\Debug\net10.0\Task-1-CourierManagementSystem.pdb
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.AssemblyInfoInputs.cache
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.AssemblyInfo.cs
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.csproj.CoreCompileInputs.cache
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.dll
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\refint\Task-1-CourierManagementSystem.dll
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.pdb
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\Task-1-CourierManagementSystem.genruntimeconfig.cache
+C:\.Net classes\Task-19\Task-1-CourierManagementSystem\obj\Debug\net10.0\ref\Task-1-CourierManagementSystem.dll
